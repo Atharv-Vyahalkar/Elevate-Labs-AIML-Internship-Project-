@@ -112,9 +112,12 @@ st.markdown(
         border-radius: 0.8rem;
         background: var(--pc-forest);
         color: var(--pc-white);
-        font-size: 0.86rem;
-        font-weight: 800;
-        letter-spacing: -0.04em;
+    }
+
+    .pc-brand-mark svg {
+        display: block;
+        width: 1.45rem;
+        height: 1.45rem;
     }
 
     .pc-nav-links {
@@ -962,7 +965,18 @@ st.markdown(
     """
     <header class="pc-nav" id="overview">
         <div class="pc-brand">
-            <span class="pc-brand-mark" aria-hidden="true">PC</span>
+            <span class="pc-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 20v-7" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" />
+                    <path d="M12 14c-4.2 0-7-2.5-7-6.5 4.2 0 7 2.5 7 6.5Z"
+                          stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M12 11c0-4.2 2.5-7 6.5-7 0 4.2-2.5 7-6.5 7Z"
+                          stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </span>
             <span>PlantCare AI</span>
         </div>
         <nav class="pc-nav-links" aria-label="Page navigation">
