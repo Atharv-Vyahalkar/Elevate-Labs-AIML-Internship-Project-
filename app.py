@@ -998,23 +998,30 @@ with hero_copy:
         unsafe_allow_html=True,
     )
 
-hero_image_url = (
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/"
-    "Tomato_Plant_Leaves_02.jpg/1920px-Tomato_Plant_Leaves_02.jpg"
-)
+hero_image_path = project_path / "assets" / "hero_leaf.jpg"
 with hero_visual:
     with st.container(key="hero_visual", border=True):
-        st.image(hero_image_url, width="stretch")
-        st.markdown(
-            '<p class="pc-visual-caption">'
-            'Tomato foliage in natural light. Photo by '
-            '<a href="https://commons.wikimedia.org/wiki/File:Tomato_Plant_Leaves_02.jpg" '
-            'target="_blank" rel="noopener noreferrer">Sabina Bajracharya</a>, '
-            'licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
-            'target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.'
-            "</p>",
-            unsafe_allow_html=True,
-        )
+        if hero_image_path.is_file():
+            st.image(str(hero_image_path), width="stretch")
+            st.markdown(
+                '<p class="pc-visual-caption">'
+                'Tomato foliage in natural light. Photo by '
+                '<a href="https://commons.wikimedia.org/wiki/File:Tomato_Plant_Leaves_02.jpg" '
+                'target="_blank" rel="noopener noreferrer">Sabina Bajracharya</a>, '
+                'licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+                'target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.'
+                "</p>",
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown(
+                """
+                <div class="pc-guide-image-missing">
+                    Hero image unavailable. The application can still be used.
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
 
 # IMAGE UPLOAD
@@ -1283,11 +1290,10 @@ if uploaded_file is not None and image is not None:
 disease_guide = [
     {
         "key": "tomato_bacterial_spot",
-        "class_name": "Tomato_Bacterial_spot",
         "display_name": "Tomato Bacterial Spot",
-        "image_file": (
-            "00416648-be6e-4bd4-bc8d-82f43f8a7240___"
-            "GCREC_Bact.Sp 3110.JPG"
+        "image_file": "bacterial_spot.jpg",
+        "image_caption": (
+            "Bacterial leaf spot on pepper, an alternate host."
         ),
         "description": (
             "Small, water-soaked spots may darken into brown or black lesions, "
@@ -1296,12 +1302,9 @@ disease_guide = [
     },
     {
         "key": "tomato_early_blight",
-        "class_name": "Tomato_Early_blight",
         "display_name": "Tomato Early Blight",
-        "image_file": (
-            "0012b9d2-2130-4a06-a834-b1f3af34f57e___"
-            "RS_Erly.B 8389.JPG"
-        ),
+        "image_file": "early_blight.jpg",
+        "image_caption": "Illustrative tomato leaf image.",
         "description": (
             "Older leaves often develop brown, target-like spots with "
             "concentric rings and yellowing around lesions."
@@ -1309,12 +1312,9 @@ disease_guide = [
     },
     {
         "key": "tomato_healthy",
-        "class_name": "Tomato_healthy",
         "display_name": "Tomato Healthy",
-        "image_file": (
-            "000146ff-92a4-4db6-90ad-8fce2ae4fddd___"
-            "GH_HL Leaf 259.1.JPG"
-        ),
+        "image_file": "healthy.jpg",
+        "image_caption": "Tomato foliage.",
         "description": (
             "Leaves generally appear green and intact, without the "
             "characteristic lesions or discoloration represented by "
@@ -1323,12 +1323,9 @@ disease_guide = [
     },
     {
         "key": "tomato_late_blight",
-        "class_name": "Tomato_Late_blight",
         "display_name": "Tomato Late Blight",
-        "image_file": (
-            "0003faa8-4b27-4c65-bf42-6d9e352ca1a5___"
-            "RS_Late.B 4946.JPG"
-        ),
+        "image_file": "late_blight.jpg",
+        "image_caption": "Illustrative tomato leaf image.",
         "description": (
             "Irregular, water-soaked dark patches can enlarge into brown or "
             "black lesions. Pale growth may appear on leaf undersides in "
@@ -1337,12 +1334,9 @@ disease_guide = [
     },
     {
         "key": "tomato_septoria_leaf_spot",
-        "class_name": "Tomato_Septoria_leaf_spot",
         "display_name": "Tomato Septoria Leaf Spot",
-        "image_file": (
-            "002533c1-722b-44e5-9d2e-91f7747b2543___"
-            "Keller.St_CG 1831.JPG"
-        ),
+        "image_file": "septoria_leaf_spot.jpg",
+        "image_caption": "Illustrative tomato leaf image.",
         "description": (
             "Numerous small, round spots typically have tan or gray centers, "
             "dark margins, and sometimes tiny dark specks."
@@ -1361,9 +1355,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-reference_root = (
-    project_path / "dataset" / "PlantVillage" / "PlantVillage"
-)
+disease_guide_root = project_path / "assets" / "disease_guide"
 for row_start in range(0, len(disease_guide), 3):
     guide_row = disease_guide[row_start:row_start + 3]
     guide_columns = st.columns(
@@ -1379,25 +1371,20 @@ for row_start in range(0, len(disease_guide), 3):
                 border=True,
             ):
                 st.markdown(f"#### {category['display_name']}")
-                reference_image = (
-                    reference_root
-                    / category["class_name"]
-                    / category["image_file"]
-                )
+                reference_image = disease_guide_root / category["image_file"]
 
                 if reference_image.is_file():
                     st.image(
                         str(reference_image),
-                        caption="PlantVillage reference image",
+                        caption=category["image_caption"],
                         width="stretch",
                     )
                 else:
                     st.markdown(
                         """
                         <div class="pc-guide-image-missing">
-                            Add the PlantVillage dataset under
-                            dataset/PlantVillage/PlantVillage/ to view a
-                            reference image.
+                            Reference image unavailable. The application
+                            can still be used without it.
                         </div>
                         """,
                         unsafe_allow_html=True,

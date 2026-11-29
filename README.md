@@ -147,6 +147,23 @@ A web interface was developed using Streamlit.
 
 The application uses the trained CNN model saved in Keras format.
 
+### Image asset attribution
+
+The application bundles its visual assets locally. The PlantVillage dataset
+is not required to display the hero or Disease Guide images. The source pages
+below document each image's creator and license. Images are bundled as
+downloaded without further edits by this project; CC BY-SA assets remain
+available under their listed licenses.
+
+| Asset | Original source and creator | License and attribution |
+|---|---|---|
+| `assets/hero_leaf.jpg` | [Tomato Plant Leaves 02](https://commons.wikimedia.org/wiki/File:Tomato_Plant_Leaves_02.jpg), Sabina Bajracharya | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: Sabina Bajracharya, Wikimedia Commons. |
+| `assets/disease_guide/bacterial_spot.jpg` | [Bacterial leaf spot on pepper](https://commons.wikimedia.org/wiki/File:Bacterial_leaf_spot_on_pepper.jpg), Netty4299 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Credit is not required; courtesy credit: Netty4299, Wikimedia Commons. This reference shows pepper, an alternate host of bacterial leaf spot. |
+| `assets/disease_guide/early_blight.jpg` | [Early blight on tomato leaves](https://commons.wikimedia.org/wiki/File:Early_blight_on_tomato_leaves_(7871930010).jpg), Dwight Sipler | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Credit: Dwight Sipler, Wikimedia Commons. |
+| `assets/disease_guide/healthy.jpg` | [Tomato Plant Leaves 02](https://commons.wikimedia.org/wiki/File:Tomato_Plant_Leaves_02.jpg), Sabina Bajracharya | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: Sabina Bajracharya, Wikimedia Commons. |
+| `assets/disease_guide/late_blight.jpg` | [Tomato late blight leaf sporulating lesions 1](https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg), Scot Nelson | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Credit is not required; courtesy credit: Scot Nelson, Wikimedia Commons. |
+| `assets/disease_guide/septoria_leaf_spot.jpg` | [Septoria leaf spot symptoms on tomato leaf](https://commons.wikimedia.org/wiki/File:Septoria_leaf_spot_symptoms_on_tomato_leaf_(Septoria_lycopersici_on_Solanum_lycopersicum_leaf).jpg), MerielGJones | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: MerielGJones, Wikimedia Commons. |
+
 ## 9. Project Structure
 
 ```text
@@ -168,6 +185,15 @@ Plant-Disease-Detection/
 │   ├── train_model.py
 │   ├── evaluate_model.py
 │   └── predict_image.py
+│
+├── assets/
+│   ├── hero_leaf.jpg
+│   └── disease_guide/
+│       ├── bacterial_spot.jpg
+│       ├── early_blight.jpg
+│       ├── healthy.jpg
+│       ├── late_blight.jpg
+│       └── septoria_leaf_spot.jpg
 │
 ├── models/
 │   └── plant_disease_model.keras
