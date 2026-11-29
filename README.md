@@ -32,6 +32,41 @@ The project uses five tomato leaf categories:
 | 5 | Tomato Septoria Leaf Spot | 1,771 |
 | | **Total** | **8,398** |
 
+### Dataset Download and Setup
+
+The PlantVillage dataset is not included in this repository. Download it from
+the [PlantVillage Kaggle page](https://www.kaggle.com/datasets/emmarex/plantdisease).
+
+1. Download the PlantVillage ZIP file from Kaggle.
+2. Extract the ZIP file.
+3. Create a folder named `dataset` in the project root (the directory
+   containing `app.py`).
+4. Place the extracted `PlantVillage` folder inside `dataset`.
+5. Confirm the resulting nested path and class folders match this structure:
+
+   ```text
+   Plant-Disease-Detection/
+   └── dataset/
+       └── PlantVillage/
+           └── PlantVillage/
+               ├── Tomato_Bacterial_spot/
+               ├── Tomato_Early_blight/
+               ├── Tomato_healthy/
+               ├── Tomato_Late_blight/
+               └── Tomato_Septoria_leaf_spot/
+   ```
+
+If you extract the dataset somewhere else, update the `dataset_path` variable
+in each relevant dataset-dependent Python script (exploration, visualization,
+preprocessing, training, evaluation and prediction) to point to your actual
+location. For example, a custom Windows path can be written as a raw string:
+
+```python
+from pathlib import Path
+
+dataset_path = Path(r"D:\datasets\PlantVillage\PlantVillage")
+```
+
 ## 4. Technologies Used
 
 - Python
