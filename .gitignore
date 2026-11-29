@@ -43,3 +43,7 @@ dataset/
 !models/
 !models/plant_disease_model.keras
 
+# Local AI agent skills and configuration
+.agents/
+.claude/
+.github/copilot-instructions.local.md
